@@ -1,0 +1,21 @@
+name: Render Blender Scene
+on: [push]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render with Containerized Blender
+        run: |
+          docker run --rm \
+            -v $(pwd):/volume \
+            blendergrid/blender \
+            -b /volume/scene.blend \
+            -E CYCLES \
+            -o /volume/output/frame_ \
+            -F PNG \
+            -f 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rendered-frame
+          path: output/
