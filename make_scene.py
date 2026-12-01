@@ -24,5 +24,6 @@ bpy.context.scene.camera = camera
 bpy.ops.object.light_add(type='SUN', location=(5, 5, 5))
 
 # Simpan sebagai scene.blend
-bpy.ops.wm.save_as_mainfile(filepath="scene.blend")
+# Simpan sebagai scene.blend di folder volume
+bpy.ops.wm.save_as_mainfile(filepath="/volume/scene.blend")
 print("✅ scene.blend berhasil dibuat!")

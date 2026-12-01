@@ -14,14 +14,15 @@ jobs:
             blendergrid/blender \
             -b --python /volume/make_scene.py
 
-      # Step 2: Render menggunakan EEVEE (lebih cepat dari Cycles)
+      # Step 2: Render menggunakan CYCLES (CPU) agar tidak crash
       - name: Render Animation
         run: |
+          mkdir -p output
           docker run --rm \
             -v $(pwd):/volume \
             blendergrid/blender \
             -b /volume/scene.blend \
-            -E BLENDER_EEVEE \
+            -E CYCLES \
             -o /volume/output/frame_ \
             -F PNG \
             -f 1-30
