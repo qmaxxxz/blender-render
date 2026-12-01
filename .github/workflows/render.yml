@@ -27,8 +27,8 @@ jobs:
           sudo chmod -R 777 output
           echo "=== ISI FOLDER OUTPUT ==="
           ls -la output/
-     
-       - uses: actions/upload-artifact@v4
-         with:
+
+      - uses: actions/upload-artifact@v4
+        with:
           name: rendered-frames
           path: output/
