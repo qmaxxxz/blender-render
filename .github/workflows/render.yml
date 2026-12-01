@@ -5,17 +5,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Render with Containerized Blender
+
+      # Step 1: Buat file scene.blend dari script Python
+      - name: Generate scene.blend
+        run: |
+          docker run --rm \
+            -v $(pwd):/volume \
+            blendergrid/blender \
+            -b --python /volume/make_scene.py
+
+      # Step 2: Render menggunakan EEVEE (lebih cepat dari Cycles)
+      - name: Render Animation
         run: |
           docker run --rm \
             -v $(pwd):/volume \
             blendergrid/blender \
             -b /volume/scene.blend \
-            -E CYCLES \
+            -E BLENDER_EEVEE \
             -o /volume/output/frame_ \
             -F PNG \
-            -f 1
+            -f 1-30
+
+      # Step 3: Simpan hasil render sebagai Artifact
       - uses: actions/upload-artifact@v4
         with:
-          name: rendered-frame
+          name: rendered-frames
           path: output/
