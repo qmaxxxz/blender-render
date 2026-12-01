@@ -6,7 +6,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Step 1: Buat file scene.blend dari script Python
       - name: Generate scene.blend
         run: |
           docker run --rm \
@@ -14,11 +13,10 @@ jobs:
             blendergrid/blender \
             -b --python /volume/make_scene.py
 
-      # Step 2: Render menggunakan CYCLES (CPU) agar tidak crash
       - name: Render Animation
-        chmod 777 output
         run: |
           mkdir -p output
+          chmod 777 output
           docker run --rm \
             -v $(pwd):/volume \
             blendergrid/blender \
@@ -28,7 +26,6 @@ jobs:
             -F PNG \
             -f 1-30
 
-      # Step 3: Simpan hasil render sebagai Artifact
       - uses: actions/upload-artifact@v4
         with:
           name: rendered-frames
