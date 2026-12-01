@@ -6,6 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
+      - name: Install Blender Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-6 libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libgomp1
+          
       - name: Download Blender
         run: |
           wget -q https://download.blender.org/release/Blender3.6/blender-3.6.5-linux-x64.tar.xz
