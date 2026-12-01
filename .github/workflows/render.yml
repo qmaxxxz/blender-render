@@ -1,33 +1,23 @@
-name: Render Blender Scene
+name: Render Blender Native
 on: [push]
 jobs:
   render:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Generate scene.blend
+      
+      - name: Download Blender
         run: |
-          docker run --rm \
-            -v $(pwd):/volume \
-            blendergrid/blender \
-            -b --python /volume/make_scene.py
-
-      - name: Render Animation
+          wget -q https://download.blender.org/release/Blender3.6/blender-3.6.5-linux-x64.tar.xz
+          tar -xf blender-3.6.5-linux-x64.tar.xz
+          mv blender-3.6.5-linux-x64 blender
+          
+      - name: Generate and Render
         run: |
           mkdir -p output
-          docker run --rm \
-            -v $(pwd):/volume \
-            blendergrid/blender \
-            -b /volume/scene.blend \
-            -E CYCLES \
-            -o /volume/output/frame_ \
-            -F PNG \
-            -f 1-30
-          sudo chmod -R 777 output
-          echo "=== ISI FOLDER OUTPUT ==="
-          ls -la output/
-
+          ./blender/blender -b --python make_scene.py
+          ./blender/blender -b scene.blend -E CYCLES -o //output/frame_ -F PNG -f 1-30
+          
       - uses: actions/upload-artifact@v4
         with:
           name: rendered-frames
