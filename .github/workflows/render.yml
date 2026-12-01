@@ -16,6 +16,7 @@ jobs:
 
       # Step 2: Render menggunakan CYCLES (CPU) agar tidak crash
       - name: Render Animation
+        chmod 777 output
         run: |
           mkdir -p output
           docker run --rm \
